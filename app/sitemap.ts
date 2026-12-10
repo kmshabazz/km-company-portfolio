@@ -6,6 +6,7 @@ const caseStudySlugs = ["open-enrollment-campaign-2026", "shabazz-seafood", "yip
 export default function sitemap(): MetadataRoute.Sitemap {
  return [
   { url: baseUrl, changeFrequency: "monthly", priority: 1 },
+  { url: `${baseUrl}/services`, changeFrequency: "monthly", priority: 0.9 },
   ...caseStudySlugs.map((slug) => ({ url: `${baseUrl}/work/${slug}`, changeFrequency: "monthly" as const, priority: 0.8 })),
  ];
 }

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const siteUrl = "https://www.kmandcompany.com";
-const title = "KM & Company | AI-Enabled Go-To-Market & Growth Systems";
-const description = "KM & Company connects go-to-market strategy, AI-enabled creative, acquisition, and enterprise-grade measurement to build growth systems businesses can trust.";
+const title = "KM & Company | Paid Media, AI Creative & Tracking for DTC Brands and Agencies";
+const description = "Growth systems for DTC brands and agencies: paid media, AI creative and tracking, tested on our own brand first. Strategy through reporting.";
 
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
@@ -11,7 +11,7 @@ export const metadata: Metadata = {
  description,
  alternates: { canonical: "/" },
  openGraph: { title, description, url: "/", siteName: "KM & Company", type: "website", locale: "en_US" },
- twitter: { card: "summary", title, description },
+ twitter: { card: "summary_large_image", title, description },
  robots: { index: true, follow: true },
 };
 
