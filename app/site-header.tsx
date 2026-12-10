@@ -4,14 +4,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
- { href: "/#expertise", label: "Expertise" },
  { href: "/services", label: "Services" },
- { href: "/#approach", label: "Approach" },
- { href: "/#work", label: "Selected Work" },
+ { href: "/#work", label: "Work" },
  { href: "/#about", label: "About" },
 ];
 
-export function SiteHeader({ current }: { current?: string }) {
+export function SiteHeader({ current, dark = false }: { current?: string; dark?: boolean }) {
  const [open, setOpen] = useState(false);
 
  useEffect(() => {
@@ -23,7 +21,7 @@ export function SiteHeader({ current }: { current?: string }) {
 
  const close = () => setOpen(false);
 
- return <header className={`header${open ? " menu-open" : ""}`}>
+ return <header className={`header${dark ? " header-dark" : ""}${open ? " menu-open" : ""}`}>
   <div className="container nav">
    <Link className="wordmark" href="/" aria-label="KM & Company home" onClick={close}>KM <span>&</span> COMPANY<span className="wordmark-dot">.</span></Link>
    <nav aria-label="Main navigation" className="nav-links">

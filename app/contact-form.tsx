@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 export const focusOptions = [
+ { slug: "ecosystem", label: "The full growth ecosystem" },
  { slug: "strategy", label: "Go-to-Market Strategy" },
  { slug: "creative", label: "Creative & AI-Enabled Execution" },
  { slug: "acquisition", label: "Acquisition & Revenue Growth" },
@@ -39,7 +40,8 @@ export function InquireLink({ focus, className, children }: { focus: FocusSlug; 
  >{children}</a>;
 }
 
-export function ContactForm({ source }: { source: string }) {
+/** `short` drops company and website and makes the message optional. */
+export function ContactForm({ source, short = false }: { source: string; short?: boolean }) {
  const [focus, setFocus] = useState("");
  const formRef = useRef<HTMLFormElement>(null);
  const [origin, setOrigin] = useState("https://www.kmandcompany.com");
@@ -69,10 +71,10 @@ export function ContactForm({ source }: { source: string }) {
   <input type="hidden" name="_template" value="table"/>
   <input type="hidden" name="source_page" value={source}/>
   <input type="hidden" name="_next" value={`${origin}/thanks?source=${encodeURIComponent(source)}&focus=${encodeURIComponent(focusSlug)}`}/>
-  <div className="form-row"><label>YOUR NAME <input name="name" type="text" autoComplete="name" required placeholder="Full name"/></label><label>WORK EMAIL <input name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></label></div>
-  <div className="form-row"><label>COMPANY <input name="company" type="text" required placeholder="Company name"/></label><label>WEBSITE <input name="website" type="url" placeholder="https://"/></label></div>
-  <label>WHAT ARE YOU LOOKING TO BUILD?<select name="service" required value={focus} onChange={e => setFocus(e.target.value)}><option value="" disabled>Select an area of focus</option>{focusOptions.map(o => <option key={o.slug} value={o.label}>{o.label}</option>)}</select></label>
-  <label>TELL US ABOUT YOUR PROJECT <textarea name="message" required rows={5} placeholder="What are your goals, challenges, and ideal timeline?"/></label>
+  <div className="form-row"><label>{short ? "Your name" : "YOUR NAME"} <input name="name" type="text" autoComplete="name" required placeholder="Full name"/></label><label>{short ? "Work email" : "WORK EMAIL"} <input name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></label></div>
+  {!short && <div className="form-row"><label>COMPANY <input name="company" type="text" required placeholder="Company name"/></label><label>WEBSITE <input name="website" type="url" placeholder="https://"/></label></div>}
+  <label>{short ? "What do you need?" : "WHAT ARE YOU LOOKING TO BUILD?"}<select name="service" required value={focus} onChange={e => setFocus(e.target.value)}><option value="" disabled>Select an area of focus</option>{focusOptions.map(o => <option key={o.slug} value={o.label}>{o.label}</option>)}</select></label>
+  <label>{short ? "Anything we should know? (optional)" : "TELL US ABOUT YOUR PROJECT"} <textarea name="message" required={!short} rows={short ? 4 : 5} placeholder={short ? undefined : "What are your goals, challenges, and ideal timeline?"}/></label>
   <button className="btn submit" type="submit">Send Inquiry <span>↗</span></button>
   <p className="form-note">By submitting, you agree to be contacted about your inquiry. No public pricing or obligation to proceed.</p>
  </form>;
