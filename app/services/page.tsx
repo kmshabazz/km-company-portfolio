@@ -6,7 +6,7 @@ import { ContactForm, InquireLink, type FocusSlug } from "../contact-form";
 import { shareImage } from "../share-image";
 
 const title = "Services | KM & Company";
-const description = "Growth strategy, AI creative, paid media, measurement, GA4 audits and agency partnerships from KM & Company, tested on our own DTC brand first.";
+const description = "Growth strategy, AI creative, paid media, measurement, GA4 audits and agency partnerships from KM & Company, for DTC brands and agencies.";
 
 export const metadata: Metadata = {
  title,
@@ -180,7 +180,7 @@ const pillars: Pillar[] = [
 ];
 
 const faqs: [string, string][] = [
- ["What does KM & Company do?", "We build growth systems for DTC brands and agencies: go-to-market strategy, AI-enabled ad creative, paid media on Meta, Google and LinkedIn, and the tracking and reporting that shows what is working. Every system was tested on our own DTC brand, Kali Luxe, first."],
+ ["What does KM & Company do?", "We are a growth ecosystem for DTC brands and agencies: go-to-market strategy, AI-enabled ad creative, paid media on Meta, Google and LinkedIn, and the tracking and reporting that shows what is working."],
  ["Who do you work with?", "Two groups. DTC brands that want one team to run growth from strategy to reporting, and agencies that need a paid media, analytics and QA partner working behind them."],
  ["What does a GA4 audit include?", "We map every tag and property collecting data, find what is distorting the numbers (bot traffic, self-referrals, hostname issues, untagged campaigns hiding in Referral and Direct), set UTM naming standards, and deliver filters, GA4 and Looker Studio dashboards, and plain-English documentation of any data gaps."],
  ["How do I know what my ads are actually making?", "Our True Profit Audit matches Meta and Google reports against your real Shopify orders, product costs and shipping. You get your true ROAS, your breakeven cost per purchase, and a keep, cut or scale call on each part of the account."],
@@ -272,11 +272,6 @@ export default function ServicesPage() {
    <div className="section-heading"><div><p className="eyebrow">FIRST PROJECTS</p><h2 id="start-heading">Start <em>here.</em></h2></div><p>Good first projects, and an easy way to see how we work before committing to a retainer.</p></div>
    <div className="services-grid">{startHere.map(s => <article className="service offer" key={s.title}><h3>{s.title}</h3><p>{s.copy}</p></article>)}</div>
    <InquireLink focus="first-project" className="btn service-cta">Start with a first project <span aria-hidden="true">↗</span></InquireLink>
-  </div></section>
-
-  <section className="feature" aria-labelledby="proof-heading"><div className="container feature-grid">
-   <div><p className="eyebrow light-eyebrow">TESTED FIRST</p><h2 id="proof-heading">Services built inside <em>a real brand.</em></h2></div>
-   <div className="feature-copy"><p className="large">Every service here was tested on our own money first.</p><p>We built and ran Kali Luxe, a DTC body care brand, from the creative to the ad accounts to the tracking. Now we run those same systems for brands and agencies.</p></div>
   </div></section>
 
 
