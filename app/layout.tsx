@@ -28,6 +28,12 @@ const organizationSchema = {
   name: "Kalifa Shabazz",
   url: "https://kalifashabazz.com",
   sameAs: ["https://www.linkedin.com/in/kalifashabazz/"],
+  award: "Gates Millennium Scholar",
+  alumniOf: [
+   { "@type": "CollegeOrUniversity", name: "Howard University" },
+   { "@type": "CollegeOrUniversity", name: "Barry University" },
+   { "@type": "CollegeOrUniversity", name: "Emory University" },
+  ],
  },
 };
 

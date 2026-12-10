@@ -25,6 +25,9 @@ Contact: info@kmandcompany.com · (213) 293-7098 · https://www.kmandcompany.com
 - [Yippee TV](https://www.kmandcompany.com/work/yippee-tv): subscription funnel tracking and attribution reporting in GA4, GTM and Looker Studio
 - [Travel Her Way Collective](https://www.kmandcompany.com/work/travel-her-way): lead and purchase tracking audit across Meta, CAPI and GoHighLevel
 
-## About
+## About the founder
 
-- [Kalifa Shabazz, founder](https://kalifashabazz.com)
+Kalifa Shabazz founded KM & Company and brings enterprise analytics experience from Live Nation Entertainment, Honeywell and Strategic Education. Kalifa built the online presence of the family restaurant, Shabazz Seafood in Savannah, Georgia, which Netflix featured on Fresh, Fried & Crispy (2021), and founded the DTC brand Kali Luxe. Gates Millennium Scholar. B.S. Biology, Howard University; M.S. Biomedical Science, Barry University; M.S. Genetics & Molecular Biology, Emory University; Post Graduate Program in AI & Machine Learning, UT Austin.
+
+- [Kalifa Shabazz personal site](https://kalifashabazz.com)
+- [LinkedIn](https://www.linkedin.com/in/kalifashabazz/)
