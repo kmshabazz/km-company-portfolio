@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "./globals.css";
 
+const GTM_ID = "GTM-KGBT5D25";
+
 const siteUrl = "https://www.kmandcompany.com";
-const title = "KM & Company | AI-Enabled Go-To-Market & Growth Systems";
-const description = "KM & Company connects go-to-market strategy, AI-enabled creative, acquisition, and enterprise-grade measurement to build growth systems businesses can trust.";
+const title = "KM & Company | Paid Media, AI Creative & Tracking for DTC Brands and Agencies";
+const description = "Growth systems for DTC brands and agencies: paid media, AI creative and tracking, tested on our own brand first. Strategy through reporting.";
 
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
@@ -11,7 +14,7 @@ export const metadata: Metadata = {
  description,
  alternates: { canonical: "/" },
  openGraph: { title, description, url: "/", siteName: "KM & Company", type: "website", locale: "en_US" },
- twitter: { card: "summary", title, description },
+ twitter: { card: "summary_large_image", title, description },
  robots: { index: true, follow: true },
 };
 
@@ -29,5 +32,8 @@ const organizationSchema = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
- return <html lang="en"><body><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />{children}</body></html>;
+ return <html lang="en"><body>
+  <noscript><iframe src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`} height="0" width="0" style={{ display: "none", visibility: "hidden" }} /></noscript>
+  <Script id="gtm" strategy="afterInteractive">{`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');`}</Script>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />{children}</body></html>;
 }

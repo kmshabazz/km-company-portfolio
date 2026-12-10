@@ -1,0 +1,7 @@
+export const services = [
+  { number:"01", title:"Go-To-Market Strategy", desc:"Know your market. Define your advantage.", copy:"We clarify who you serve, how your offer stands apart, and which channels will drive your next stage of growth.", items:["Market & competitor intelligence","Customer segmentation & positioning","Offers, messaging & channel planning"] },
+  { number:"02", title:"Creative & AI-Enabled Execution", desc:"Turn strategy into market-ready assets.", copy:"We translate your positioning into cohesive campaigns, content, web experiences, and launch materials.", items:["Campaign creative & copy","AI-assisted visuals & video","Websites, landing pages & launch assets"] },
+  { number:"03", title:"Acquisition & Revenue Growth", desc:"Connect attention to action.", copy:"We build and optimize the journeys that turn interest into customers, from paid channels to conversion and retention.", items:["Paid social & search","Conversion funnels & ecommerce","CRM, email & lifecycle journeys"] },
+  { number:"04", title:"Measurement & Growth Intelligence", desc:"Make decisions with data you trust.", copy:"We connect marketing activity to business outcomes with rigorous measurement architecture, reporting, and QA.", items:["GA4, GTM & conversion tracking","Attribution, CAPI & revenue signals","BigQuery, dashboards & governance"] },
+  { number:"05", title:"Agency Partnerships", desc:"Paid media analytics and optimization for agencies running client campaigns.", copy:"", items:["Paid media analytics","QA & reporting","Optimization"] },
+];
