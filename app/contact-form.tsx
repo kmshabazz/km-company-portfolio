@@ -17,6 +17,15 @@ export type FocusSlug = (typeof focusOptions)[number]["slug"];
 
 const EVENT = "km-inquire";
 
+type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
+
+/** Push an event to the GTM dataLayer. */
+export function track(event: string, params: Record<string, unknown> = {}) {
+ const w = window as DataLayerWindow;
+ w.dataLayer = w.dataLayer || [];
+ w.dataLayer.push({ event, ...params });
+}
+
 /** A link that scrolls to the contact form on this page and preselects a focus area. */
 export function InquireLink({ focus, className, children }: { focus: FocusSlug; className?: string; children: ReactNode }) {
  return <a
@@ -33,6 +42,10 @@ export function InquireLink({ focus, className, children }: { focus: FocusSlug; 
 export function ContactForm({ source }: { source: string }) {
  const [focus, setFocus] = useState("");
  const formRef = useRef<HTMLFormElement>(null);
+ const [origin, setOrigin] = useState("https://www.kmandcompany.com");
+ const focusSlug = focusOptions.find(o => o.label === focus)?.slug ?? "";
+
+ useEffect(() => { setOrigin(location.origin); }, []);
 
  useEffect(() => {
   const apply = (slug: string | null | undefined) => {
@@ -50,11 +63,12 @@ export function ContactForm({ source }: { source: string }) {
   return () => { window.removeEventListener("hashchange", fromHash); window.removeEventListener(EVENT, onEvent); };
  }, []);
 
- return <form ref={formRef} id="inquiry-form" className="lead-form" action="https://formsubmit.co/info@kmandcompany.com" method="POST">
+ return <form ref={formRef} id="inquiry-form" className="lead-form" action="https://formsubmit.co/info@kmandcompany.com" method="POST" onSubmit={() => track("form_submit_attempt", { form_source: source, service_focus: focusSlug })}>
   <input type="hidden" name="_subject" value="New KM & Company website inquiry"/>
   <input type="hidden" name="_captcha" value="true"/>
   <input type="hidden" name="_template" value="table"/>
   <input type="hidden" name="source_page" value={source}/>
+  <input type="hidden" name="_next" value={`${origin}/thanks?source=${encodeURIComponent(source)}&focus=${encodeURIComponent(focusSlug)}`}/>
   <div className="form-row"><label>YOUR NAME <input name="name" type="text" autoComplete="name" required placeholder="Full name"/></label><label>WORK EMAIL <input name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></label></div>
   <div className="form-row"><label>COMPANY <input name="company" type="text" required placeholder="Company name"/></label><label>WEBSITE <input name="website" type="url" placeholder="https://"/></label></div>
   <label>WHAT ARE YOU LOOKING TO BUILD?<select name="service" required value={focus} onChange={e => setFocus(e.target.value)}><option value="" disabled>Select an area of focus</option>{focusOptions.map(o => <option key={o.slug} value={o.label}>{o.label}</option>)}</select></label>
