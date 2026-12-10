@@ -3,6 +3,7 @@ import { SiteHeader } from "../site-header";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactForm, InquireLink, type FocusSlug } from "../contact-form";
+import { shareImage } from "../share-image";
 
 const title = "Services | KM & Company";
 const description = "Growth strategy, AI creative, paid media, measurement, GA4 audits and agency partnerships from KM & Company, tested on our own DTC brand first.";
@@ -11,8 +12,8 @@ export const metadata: Metadata = {
  title,
  description,
  alternates: { canonical: "/services" },
- openGraph: { title, description, url: "/services", siteName: "KM & Company", type: "website" },
- twitter: { card: "summary_large_image", title, description },
+ openGraph: { title, description, url: "/services", siteName: "KM & Company", type: "website", images: [shareImage] },
+ twitter: { card: "summary_large_image", title, description, images: [shareImage.url] },
 };
 
 type Offer = {
@@ -178,6 +179,25 @@ const pillars: Pillar[] = [
  },
 ];
 
+const faqs: [string, string][] = [
+ ["What does KM & Company do?", "We build growth systems for DTC brands and agencies: go-to-market strategy, AI-enabled ad creative, paid media on Meta, Google and LinkedIn, and the tracking and reporting that shows what is working. Every system was tested on our own DTC brand, Kali Luxe, first."],
+ ["Who do you work with?", "Two groups. DTC brands that want one team to run growth from strategy to reporting, and agencies that need a paid media, analytics and QA partner working behind them."],
+ ["What does a GA4 audit include?", "We map every tag and property collecting data, find what is distorting the numbers (bot traffic, self-referrals, hostname issues, untagged campaigns hiding in Referral and Direct), set UTM naming standards, and deliver filters, GA4 and Looker Studio dashboards, and plain-English documentation of any data gaps."],
+ ["How do I know what my ads are actually making?", "Our True Profit Audit matches Meta and Google reports against your real Shopify orders, product costs and shipping. You get your true ROAS, your breakeven cost per purchase, and a keep, cut or scale call on each part of the account."],
+ ["Which ad platforms do you manage?", "Meta, Google Search and Display, and LinkedIn, including lead generation campaigns and special ad categories such as employment and financial."],
+ ["Do you work white label for agencies?", "Yes. We handle pre-launch QA, account and tracking audits, daily performance checks, weekly client-ready reporting and AI creative production under your brand. You keep the client relationship."],
+ ["Where should I start?", "Most clients start with a Paid Media Audit or a Reporting Setup. Both are fixed-scope first projects that show how we work before you commit to a retainer."],
+ ["How much do your services cost?", "Pricing depends on scope. We offer fixed-scope projects, monthly retainers and white label partnerships. Tell us what you need and we will tell you honestly whether we can help."],
+];
+
+const siteUrl = "https://www.kmandcompany.com";
+
+const faqSchema = {
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+};
+
 const startHere = [
  { title: "Paid Media Audit", copy: "A full review of your ad accounts, tracking and campaign setup. You get a clear list of what's broken, what's wasting spend and what to fix first." },
  { title: "Reporting Setup", copy: "We connect your platforms and GA4 into one weekly report your team or client can rely on." },
@@ -208,7 +228,25 @@ function OfferCard({ o }: { o: Offer }) {
 }
 
 export default function ServicesPage() {
+ const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "KM & Company services",
+  itemListElement: pillars.flatMap(p => p.offers).map((o, i) => ({
+   "@type": "ListItem",
+   position: i + 1,
+   item: {
+    "@type": "Service",
+    name: o.title,
+    description: o.body ? `${o.tagline} ${o.body}` : o.tagline,
+    url: `${siteUrl}/services#${o.id}`,
+    provider: { "@type": "Organization", name: "KM & Company", url: siteUrl },
+   },
+  })),
+ };
  return <main>
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+  <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
   <SiteHeader current="/services" />
 
   <section className="hero"><div className="container hero-inner services-hero">
@@ -266,6 +304,11 @@ export default function ServicesPage() {
     <div className="values">{engagements.map(([name, text]) => <div key={name}><strong>{name}</strong><span>{text}</span></div>)}</div>
     <p className="large-dark services-pricing">Pricing depends on scope. Tell us where you are stuck and we will tell you honestly whether we can help.</p>
    </div>
+  </div></section>
+
+  <section className="section faq" aria-labelledby="faq-heading"><div className="container">
+   <div className="section-heading"><div><p className="eyebrow">FAQ</p><h2 id="faq-heading">Common <em>questions.</em></h2></div><p>Straight answers about what we do, who we work with and where to start.</p></div>
+   <div className="faq-list">{faqs.map(([q, a]) => <div className="faq-item" key={q}><h3>{q}</h3><p>{a}</p></div>)}</div>
   </div></section>
 
   <section className="contact section" id="contact" aria-labelledby="cta-heading"><div className="container"><div className="contact-heading"><p className="eyebrow light-eyebrow">START A CONVERSATION</p><h2 id="cta-heading">Ready to build your <em>growth system?</em></h2><p>Tell us where you are stuck and we will tell you honestly whether we can help.</p></div><div className="contact-grid"><div className="contact-methods"><p className="eyebrow light-eyebrow">PREFER TO TALK?</p><a className="phone" href="tel:+12132937098">(213) 293-7098 <span>↗</span></a><p>Call us to discuss your project.</p><p className="eyebrow light-eyebrow email-label">OR EMAIL</p><a className="email" href="mailto:info@kmandcompany.com">info@kmandcompany.com ↗</a></div><ContactForm source="services" /></div></div></section>

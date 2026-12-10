@@ -1,0 +1,30 @@
+# KM & Company
+
+> KM & Company builds growth systems for DTC brands and agencies: go-to-market strategy, AI-enabled ad creative, paid media on Meta, Google and LinkedIn, and GA4 / GTM tracking and reporting. Founded by Kalifa Shabazz. Every system was tested on the founder's own DTC brand, Kali Luxe, first.
+
+Two ways to work with us:
+- For DTC brands: we run the growth system from strategy to reporting.
+- For agencies: we work behind your team as a paid media, analytics and QA partner, including white label.
+
+Contact: info@kmandcompany.com · (213) 293-7098 · https://www.kmandcompany.com/services#contact
+
+## Services
+
+- [Services overview](https://www.kmandcompany.com/services): all services, first projects, engagement types and FAQ
+- [Go-to-Market Strategy](https://www.kmandcompany.com/services#go-to-market-strategy): customer and competitor intelligence, positioning, channel and budget plans
+- [Creative & AI-Enabled Execution](https://www.kmandcompany.com/services#creative-ai-execution): AI UGC video ads, static ad creative testing, direct response copywriting
+- [Acquisition & Revenue Growth](https://www.kmandcompany.com/services#acquisition-revenue-growth): Meta, Google Search and Display, and LinkedIn campaign builds and management, including special ad categories
+- [Measurement & Growth Intelligence](https://www.kmandcompany.com/services#measurement-growth-intelligence): True Profit Audit (ad reports reconciled against real Shopify orders and costs), GA4 audits and analytics governance, dashboards
+- [Agency Partnerships](https://www.kmandcompany.com/services#agency-partnerships): pre-launch QA, account and tracking audits, daily performance validation, weekly client-ready reporting, white label AI creative
+
+## Case studies
+
+- [Open Enrollment 2026](https://www.kmandcompany.com/work/open-enrollment-campaign-2026): paid media partner to The Service Shop on a five-week public-sector open enrollment campaign. 24.4M impressions (106% of goal, two days early), 137K+ clicks, 94K landing page views across Meta, Google and LinkedIn, within the final budget cap
+- [Kali Luxe](https://www.kmandcompany.com/work/kali-luxe): end-to-end DTC growth operation. Store conversion rate rose from about 0.67% to 1.65% while orders rose 78%
+- [Shabazz Seafood](https://www.kmandcompany.com/work/shabazz-seafood): website, social and analytics for a local restaurant later featured on Netflix's Fresh, Fried & Crispy (2021)
+- [Yippee TV](https://www.kmandcompany.com/work/yippee-tv): subscription funnel tracking and attribution reporting in GA4, GTM and Looker Studio
+- [Travel Her Way Collective](https://www.kmandcompany.com/work/travel-her-way): lead and purchase tracking audit across Meta, CAPI and GoHighLevel
+
+## About
+
+- [Kalifa Shabazz, founder](https://kalifashabazz.com)
