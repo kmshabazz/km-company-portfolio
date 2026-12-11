@@ -121,3 +121,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 @media(max-width:900px){.case-story-row{grid-template-columns:1fr}.contact-grid{gap:34px}}
 @media(max-width:900px){.study,.services-grid.study-more{grid-template-columns:1fr}}
 @media(max-width:700px){.case-results dl{grid-template-columns:1fr}.services-grid{grid-template-columns:1fr}.nav-contact{padding:12px 14px}.nav-contact span{display:none}.wordmark{font-size:19px}.overview-grid a{padding:18px 20px}}
+
+/* Lead popup */
+.lp-backdrop{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(9,16,25,.72);animation:lp-fade .25s ease}
+.lp{position:relative;width:min(480px,100%);max-height:calc(100dvh - 36px);overflow:auto;background:var(--navy);color:#fff;border-top:4px solid var(--gold);padding:clamp(28px,5vw,44px);box-shadow:0 30px 80px rgba(0,0,0,.45);animation:lp-up .3s ease}
+.lp-close{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;color:var(--soft);font-size:30px;line-height:1}
+.lp-close:hover{color:#fff}
+.lp-eyebrow{margin:0 0 12px;color:var(--gold);font-size:15px;font-weight:600}
+.lp h2{margin:0 0 14px;font-size:clamp(28px,5vw,36px);line-height:1.08;letter-spacing:-.04em;font-weight:700}
+.lp-desc{margin:0 0 24px;color:var(--soft);font-size:16px;line-height:1.55}
+.lp-form{gap:14px}
+.lp-form .form-note{margin:0;font-size:13px}
+@keyframes lp-fade{from{opacity:0}}
+@keyframes lp-up{from{opacity:0;transform:translateY(16px)}}
+@media(prefers-reduced-motion:reduce){.lp-backdrop,.lp{animation:none}}
