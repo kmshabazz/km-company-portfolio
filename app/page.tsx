@@ -101,7 +101,10 @@ export default function Home() {
   <section id="about" aria-labelledby="about-heading"><div className="gx-wrap gx-pad gx-about">
    <h2 id="about-heading">Enterprise rigor. Operator mindset.</h2>
    <div>
-    <p><a href="https://kalifashabazz.com">Kalifa Shabazz</a> brings enterprise analytics experience from Live Nation Entertainment, Honeywell and Strategic Education to DTC brands and agencies. Gates Millennium Scholar.</p>
+    <p><a href="https://kalifashabazz.com">Kalifa Shabazz</a> is a Gates Millennium Scholar, a prestigious academic distinction funded by the Bill &amp; Melinda Gates Foundation recognizing academic excellence and leadership.</p>
+    <p>She holds three degrees: a Bachelor of Science in Biology from the historic Howard University, a Master of Science in Biomedical Science from Barry University, and a Master of Science in Genetics and Molecular Biology from Emory University. She further expanded her technical expertise through postgraduate studies in Artificial Intelligence and Machine Learning at the University of Texas at Austin.</p>
+    <p>Her academic foundation, scientific training and intellectual curiosity underpin her ability to solve complex problems, think strategically and connect data to meaningful business outcomes.</p>
+    <p>Drawing on enterprise experience at Live Nation Entertainment, Honeywell and Strategic Education, Kalifa brings scientific rigor, technical expertise and strategic intelligence to KM &amp; Company, helping DTC brands and agencies build reliable measurement systems, leverage AI and drive sustainable growth.</p>
     <p className="gx-press">Featured in <a href="https://www.netflix.com/title/81223142" rel="noopener" target="_blank">Netflix’s Fresh, Fried &amp; Crispy</a>, <a href="https://savannahmagazine.com/taste/shabazz-serves-up-a-supreme-sandwich/" rel="noopener" target="_blank">Savannah Magazine</a>, <a href="https://www.savannahtribune.com/articles/kalifa-madeena-shabazz-completes-graduate-studies-at-emory/" rel="noopener" target="_blank">The Savannah Tribune</a> and <a href="https://thesouthernfork.libsyn.com/239-kalifa-shabazz-shabazz-seafood-savannah-ga" rel="noopener" target="_blank">The Southern Fork</a>.</p>
    </div>
   </div></section>
