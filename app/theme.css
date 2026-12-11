@@ -93,8 +93,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .study-result span{display:block;margin-top:10px;font-size:16px;color:var(--text)}
 .study-result .study-go{margin-top:20px;font-weight:700;color:var(--navy);text-decoration:underline;text-underline-offset:5px}
 .study:hover h2{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
-.services-grid.study-more{grid-template-columns:repeat(3,1fr)}
-.services-grid.study-more .service:last-child{grid-column:auto}
 .study-more .service p{margin-bottom:22px}
 .about-grid>div:last-child>p{font-size:18px;line-height:1.6;color:var(--text)}
 .values strong{font-size:19px;letter-spacing:-.02em}
