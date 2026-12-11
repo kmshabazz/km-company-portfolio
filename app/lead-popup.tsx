@@ -5,9 +5,8 @@ import { usePathname } from "next/navigation";
 import { track } from "./contact-form";
 
 const KEY = "km_lead_popup";
-const SNOOZE_DAYS = 14;
-const DELAY_MS = 25000;
-const SCROLL_SHARE = 0.5;
+const SNOOZE_DAYS = 7;
+const DELAY_MS = 1500;
 
 /** Seen recently, or already sent: don't show again. */
 function blocked() {
@@ -23,7 +22,7 @@ function remember(value: string) {
  try { localStorage.setItem(KEY, value); } catch {}
 }
 
-/** Lead popup: opens once on exit intent (desktop), half-page scroll or 25s, then stays away for 14 days. */
+/** Lead popup: opens shortly after landing, then stays away for 7 days after closing (for good after sending). */
 export function LeadPopup() {
  const path = usePathname();
  const [open, setOpen] = useState(false);
@@ -45,29 +44,19 @@ export function LeadPopup() {
    remember(String(Date.now()));
    setOpen(true);
    track("lead_popup_view", { popup_trigger: trigger, page_path: location.pathname });
-   cleanup();
   };
-  const onLeave = (e: MouseEvent) => { if (e.clientY <= 0 && !e.relatedTarget) show("exit_intent"); };
-  const onScroll = () => {
-   const max = document.documentElement.scrollHeight - innerHeight;
-   if (max > 0 && scrollY / max >= SCROLL_SHARE) show("scroll");
-  };
-  const timer = window.setTimeout(() => show("timer"), DELAY_MS);
-  document.addEventListener("mouseout", onLeave);
-  window.addEventListener("scroll", onScroll, { passive: true });
-  function cleanup() {
-   clearTimeout(timer);
-   document.removeEventListener("mouseout", onLeave);
-   window.removeEventListener("scroll", onScroll);
-  }
-  return cleanup;
+  const timer = window.setTimeout(() => show("landing"), DELAY_MS);
+  return () => clearTimeout(timer);
  }, [skip]);
 
  useEffect(() => {
   if (!open) return;
   const prev = document.body.style.overflow;
   document.body.style.overflow = "hidden";
-  dialogRef.current?.querySelector<HTMLInputElement>("input[name=email]")?.focus();
+  // On touch screens, focus the dialog itself so the keyboard doesn't cover the offer.
+  const touch = matchMedia("(pointer: coarse)").matches;
+  const target = touch ? dialogRef.current : dialogRef.current?.querySelector<HTMLInputElement>("input[name=email]");
+  target?.focus({ preventScroll: true });
   const onKey = (e: KeyboardEvent) => {
    if (e.key === "Escape") close("escape");
    if (e.key !== "Tab" || !dialogRef.current) return;
@@ -89,11 +78,11 @@ export function LeadPopup() {
  if (!open || skip) return null;
 
  return <div className="lp-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) close("backdrop"); }}>
-  <div ref={dialogRef} className="lp" role="dialog" aria-modal="true" aria-labelledby="lp-title" aria-describedby="lp-desc">
+  <div ref={dialogRef} className="lp" tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby="lp-title" aria-describedby="lp-desc">
    <button type="button" className="lp-close" aria-label="Close" onClick={() => close("button")}>×</button>
    <p className="lp-eyebrow">Free tracking check</p>
    <h2 id="lp-title">Is your tracking lying to you?</h2>
-   <p id="lp-desc" className="lp-desc">Send us your site. Within 2 business days we’ll email you the top 3 gaps we see in your Meta Pixel, CAPI and GA4 setup, and what each one is costing you.</p>
+   <p id="lp-desc" className="lp-desc">Send us your site. Within 2 business days we’ll email you the top 3 gaps in your Meta Pixel, CAPI and GA4 setup, and what each one costs you.</p>
    <form className="lead-form lp-form" action="https://formsubmit.co/info@kmandcompany.com" method="POST" onSubmit={() => { remember("sent"); track("lead_popup_submit", { page_path: location.pathname }); }}>
     <input type="hidden" name="_subject" value="New KM & Company lead: free tracking check"/>
     <input type="hidden" name="_captcha" value="true"/>
@@ -101,8 +90,8 @@ export function LeadPopup() {
     <input type="hidden" name="source_page" value={`popup ${path}`}/>
     <input type="hidden" name="service" value="Free tracking check (popup)"/>
     <input type="hidden" name="_next" value={`${origin}/thanks?source=popup&focus=tracking-check`}/>
-    <label>Work email <input name="email" type="email" autoComplete="email" required placeholder="you@company.com"/></label>
-    <label>Website <input name="website" type="text" inputMode="url" autoComplete="url" required placeholder="yourbrand.com"/></label>
+    <label>Email <input name="email" type="email" inputMode="email" autoComplete="email" autoCapitalize="off" spellCheck={false} required placeholder="you@email.com"/></label>
+    <label>Website <input name="website" type="text" inputMode="url" autoComplete="url" autoCapitalize="off" spellCheck={false} required placeholder="yourbrand.com"/></label>
     <button className="btn submit" type="submit">Get my free check <span>↗</span></button>
     <p className="form-note">No spam. We only use this to send your check.</p>
    </form>

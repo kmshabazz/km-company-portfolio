@@ -134,4 +134,19 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,s
 .lp-form .form-note{margin:0;font-size:13px}
 @keyframes lp-fade{from{opacity:0}}
 @keyframes lp-up{from{opacity:0;transform:translateY(16px)}}
+.lp:focus{outline:none}
+@media(max-width:600px){
+ .lp-backdrop{align-items:flex-end;padding:0}
+ .lp{width:100%;max-height:92dvh;padding:26px 20px calc(22px + env(safe-area-inset-bottom));border-top-width:3px;border-radius:14px 14px 0 0;animation:lp-sheet .3s ease}
+ .lp-close{top:6px;right:6px;width:48px;height:48px;font-size:32px}
+ .lp-eyebrow{margin:0 0 8px;font-size:14px;padding-right:48px}
+ .lp h2{margin:0 0 10px;font-size:28px;padding-right:20px}
+ .lp-desc{margin:0 0 18px;font-size:15px;line-height:1.5}
+ .lp-form{gap:12px}
+ .lp-form label{font-size:14px;gap:6px}
+ .lp-form input{min-height:50px;font-size:16px}
+ .lp-form .submit{min-height:54px}
+ .lp-form .form-note{font-size:12px;text-align:center}
+}
+@keyframes lp-sheet{from{transform:translateY(100%)}}
 @media(prefers-reduced-motion:reduce){.lp-backdrop,.lp{animation:none}}
