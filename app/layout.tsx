@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+import "./theme.css";
 
 const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 const GTM_ID = "GTM-KGBT5D25";
 
 const siteUrl = "https://www.kmandcompany.com";
-const title = "KM & Company | Growth Ecosystem for DTC Brands and Agencies";
-const description = "A growth ecosystem for DTC brands and agencies: strategy, AI creative, paid media, sales and measurement, all working together.";
+const title = "Paid Media, AI Creative & GA4 Tracking for DTC Brands | KM & Company";
+const description = "Paid media, AI ad creative, GA4 tracking and go-to-market strategy for DTC brands and agencies, run as one connected growth ecosystem.";
 
 export const metadata: Metadata = {
  metadataBase: new URL(siteUrl),
