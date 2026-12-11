@@ -85,7 +85,7 @@
 .gx-work-card>p{margin-top:8px!important;font-size:16px;line-height:1.5;color:var(--gx-text)}
 .gx-work-card .gx-more{margin-top:14px}
 .gx .gx-also{margin-top:46px;font-size:16px;line-height:1.6;color:var(--gx-text)}
-.gx-also a,.gx-about a{text-decoration:underline;text-underline-offset:4px}
+.gx-about a{text-decoration:underline;text-underline-offset:4px}
 
 .gx-quotes{background:var(--gx-pale)}
 .gx-quote-big blockquote{max-width:22ch;font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spacing:-.04em;font-weight:600}
