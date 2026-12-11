@@ -17,7 +17,7 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
 const {slug}=await params;const s=studies.find(x=>x.slug===slug);if(!s)notFound();
 const metrics=results[s.slug];
 return <main><SiteHeader />
-<section className="case-hero"><div className="container"><Link href="/#work" className="text-link inverse">← All work</Link><h1>{s.hero}</h1><p>{s.intro}</p><p className="case-name">{s.title}</p></div></section>
+<section className="case-hero"><div className="container"><Link href="/work" className="text-link inverse">← All case studies</Link><h1>{s.hero}</h1><p>{s.intro}</p><p className="case-name">{s.title}</p></div></section>
 {metrics&&<section className="case-results" aria-label="Results"><dl className="container">{metrics.map(([n,l])=><div key={n}><dt>{n}</dt><dd>{l}</dd></div>)}</dl></section>}
 <div className="container">
 <section className="case-story-row"><h2>The challenge</h2><div><p>{s.challenge}</p></div></section>

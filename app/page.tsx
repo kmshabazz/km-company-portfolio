@@ -90,7 +90,7 @@ export default function Home() {
     <WorkCard slug="open-enrollment-campaign-2026" name="Open Enrollment 2026" metric="24.4M" copy="Impressions, delivered two days early and within the final budget cap." media={<div className="gx-goal"><span>Goal: 23M impressions</span><div><i aria-hidden="true" /><p><span>Delivered: 24.4M</span><span>106% of goal</span></p></div><span>Five weeks, three ad platforms</span></div>} />
     <WorkCard slug="shabazz-seafood" name="Shabazz Seafood" metric="67,957" copy="Unique website visitors. Featured on Netflix in 2021." media={/* eslint-disable-next-line @next/next/no-img-element */ <img src="/media/shabazz-shrimp.jpg" alt="Plate of fried shrimp and fries from Shabazz Seafood" loading="lazy" />} />
    </div>
-   <p className="gx-also">Also: <Link href="/work/yippee-tv">Yippee TV subscription tracking</Link> and <Link href="/work/travel-her-way">Travel Her Way lead tracking</Link></p>
+   <p className="gx-also"><Link href="/work" className="gx-btn gx-btn-navy">See all case studies</Link></p>
   </div></section>
 
   <section className="gx-quotes" id="testimonials" aria-label="Client feedback"><div className="gx-wrap gx-pad">
