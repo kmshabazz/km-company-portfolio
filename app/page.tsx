@@ -4,6 +4,7 @@ import "./home.css";
 import { AdReel } from "./ad-reel";
 import { ContactForm, InquireLink, type FocusSlug } from "./contact-form";
 import { GrowthCheck } from "./growth-check";
+import { SiteFooter } from "./site-footer";
 import { SiteHeader } from "./site-header";
 
 const kaliLuxe = [
@@ -44,11 +45,19 @@ function WorkCard({ slug, media, name, metric, copy }: { slug: string; media: Re
 
 export default function Home() {
  return <main id="top" className="gx">
-  <SiteHeader dark />
+  <SiteHeader />
 
   <section className="gx-hero"><div className="gx-wrap">
-   <h1>Growth gets lost between the pieces. <em>We connect them.</em></h1>
-   <p>KM &amp; Company is a growth ecosystem for DTC brands and agencies: strategy, creative, paid media, sales and measurement, all working together.</p>
+   <div>
+    <h1>Growth gets lost between the pieces. <em>We connect them.</em></h1>
+    <p>KM &amp; Company is a growth ecosystem for DTC brands and agencies: strategy, creative, paid media, sales and measurement, all working together.</p>
+    <div className="gx-hero-actions"><a href="#check" className="gx-btn gx-btn-gold">Find my weak spot</a><a href="#work" className="gx-more">See the work</a></div>
+   </div>
+   <Link href="/work/kali-luxe" className="gx-hero-proof">
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src="/media/ad-routine.jpg" alt="Kali Luxe ad: a hand reaching for a jar of cream" width={360} height={640} />
+    <span><small>Kali Luxe store conversion rate</small><strong>0.67% → 1.65%</strong></span>
+   </Link>
   </div></section>
 
   <GrowthCheck />
@@ -104,7 +113,7 @@ export default function Home() {
     <p className="gx-direct"><a href="tel:+12132937098">(213) 293-7098</a><a href="mailto:info@kmandcompany.com">info@kmandcompany.com</a></p>
    </div>
    <ContactForm source="home" short />
-  </div>
-  <footer className="gx-wrap gx-footer"><span>© 2026 KM &amp; Company</span><nav aria-label="Footer"><Link href="/services">Services</Link><a href="#work">Work</a><a href="#about">About</a><a href="https://www.linkedin.com/in/kalifashabazz/" rel="noopener" target="_blank">LinkedIn</a></nav><span>Founded by <a href="https://kalifashabazz.com">Kalifa Shabazz</a></span></footer></section>
+  </div></section>
+  <SiteFooter />
  </main>;
 }

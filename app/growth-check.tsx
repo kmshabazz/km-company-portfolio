@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { InquireLink, track, type FocusSlug } from "./contact-form";
 
 const stages = [
@@ -24,18 +24,25 @@ const problems: Problem[] = [
 
 export function GrowthCheck() {
  const [id, setId] = useState(problems[0].id);
+ const verdict = useRef<HTMLDivElement>(null);
  const p = problems.find(x => x.id === id)!;
  const pick = (next: Problem) => {
   setId(next.id);
+  // On small screens, bring the answer into view if the tap left it below the fold.
+  requestAnimationFrame(() => verdict.current?.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
   track("growth_check_select", { problem: next.id, start_stage: stages[next.start].name });
  };
 
- return <section className="gx-check" aria-labelledby="check-heading">
+ return <section className="gx-check" id="check" aria-labelledby="check-heading">
   <div className="gx-wrap gx-check-ask">
    <h2 id="check-heading">What’s slowing you down?</h2>
    <div className="gx-picks" role="group" aria-labelledby="check-heading">
     {problems.map(x => <button key={x.id} type="button" aria-pressed={x.id === id} onClick={() => pick(x)}>{x.label}</button>)}
    </div>
+  </div>
+  <div className="gx-wrap gx-verdict" ref={verdict}>
+   <div aria-live="polite"><p className="gx-verdict-head">{p.verdict}</p><p>{p.fix}</p></div>
+   <InquireLink focus={p.focus} className="gx-btn gx-btn-navy">Fix this with us</InquireLink>
   </div>
   <ol className="gx-stages" aria-label="The growth ecosystem">
    {stages.map((s, i) => {
@@ -43,9 +50,5 @@ export function GrowthCheck() {
     return <li key={s.name} data-state={state}><strong>{s.name}</strong><span>{s.line}</span>{state !== "idle" && <b>{state === "start" ? "Start here" : "Then connect this"}</b>}</li>;
    })}
   </ol>
-  <div className="gx-wrap gx-verdict">
-   <div aria-live="polite"><p className="gx-verdict-head">{p.verdict}</p><p>{p.fix}</p></div>
-   <InquireLink focus={p.focus} className="gx-btn gx-btn-navy">Fix this with us</InquireLink>
-  </div>
  </section>;
 }
