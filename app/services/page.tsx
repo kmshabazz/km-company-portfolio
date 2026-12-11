@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SiteFooter } from "../site-footer";
 import { SiteHeader } from "../site-header";
 import Link from "next/link";
 import type { ReactNode } from "react";
@@ -30,7 +31,6 @@ type Offer = {
 
 type Pillar = {
  id: string;
- number: string;
  title: string;
  lead: string;
  leadEm: string;
@@ -45,7 +45,6 @@ const pillars: Pillar[] = [
  {
   id: "go-to-market-strategy",
   cta: { label: "Talk to us about strategy", focus: "strategy" },
-  number: "01",
   title: "Go-to-Market Strategy",
   lead: "Know where to play",
   leadEm: "before you spend.",
@@ -66,7 +65,6 @@ const pillars: Pillar[] = [
  {
   id: "creative-ai-execution",
   cta: { label: "Talk to us about creative", focus: "creative" },
-  number: "02",
   title: "Creative & AI-Enabled Execution",
   lead: "Assets built to launch",
   leadEm: "and built to test.",
@@ -104,7 +102,6 @@ const pillars: Pillar[] = [
  {
   id: "acquisition-revenue-growth",
   cta: { label: "Talk to us about paid media", focus: "acquisition" },
-  number: "03",
   title: "Acquisition & Revenue Growth",
   lead: "Paid media that's built right",
   leadEm: "from day one.",
@@ -126,7 +123,6 @@ const pillars: Pillar[] = [
  {
   id: "measurement-growth-intelligence",
   cta: { label: "Talk to us about measurement", focus: "measurement" },
-  number: "04",
   title: "Measurement & Growth Intelligence",
   lead: "One source",
   leadEm: "of truth.",
@@ -165,7 +161,6 @@ const pillars: Pillar[] = [
  {
   id: "agency-partnerships",
   cta: { label: "Partner with us", focus: "agency" },
-  number: "05",
   title: "Agency Partnerships",
   lead: "Your bench,",
   leadEm: "without the hire.",
@@ -250,7 +245,6 @@ export default function ServicesPage() {
   <SiteHeader current="/services" />
 
   <section className="hero"><div className="container hero-inner services-hero">
-   <p className="overline hero-overline"><span className="small-line"/> SERVICES</p>
    <h1>Growth that&apos;s <em>connected.</em></h1>
    <p className="hero-description">Most businesses don&apos;t need more marketing. They need the pieces working together. We plan, build, launch and measure as one system, so you know what&apos;s working and why.</p>
    <div className="ways">
@@ -264,12 +258,12 @@ export default function ServicesPage() {
   </div></section>
 
   <section className="overview" aria-labelledby="overview-heading"><div className="container">
-   <p className="eyebrow" id="overview-heading">WHAT WE OFFER</p>
-   <ul className="overview-grid">{pillars.map(p => <li key={p.id}><a href={`#${p.id}`}><span className="overview-num">{p.number}</span><strong>{p.title}</strong><span className="overview-line">{p.lead} {p.leadEm}</span><span className="overview-go" aria-hidden="true">↓</span></a></li>)}</ul>
+   <h2 className="overview-title" id="overview-heading">What we offer</h2>
+   <ul className="overview-grid">{pillars.map(p => <li key={p.id}><a href={`#${p.id}`}><strong>{p.title}</strong><span className="overview-line">{p.lead} {p.leadEm}</span><span className="overview-go" aria-hidden="true">↓</span></a></li>)}</ul>
   </div></section>
 
   <section className="section expertise" aria-labelledby="start-heading"><div className="container">
-   <div className="section-heading"><div><p className="eyebrow">FIRST PROJECTS</p><h2 id="start-heading">Start <em>here.</em></h2></div><p>Good first projects, and an easy way to see how we work before committing to a retainer.</p></div>
+   <div className="section-heading"><div><h2 id="start-heading">Start <em>here.</em></h2></div><p>Good first projects, and an easy way to see how we work before committing to a retainer.</p></div>
    <div className="services-grid">{startHere.map(s => <article className="service offer" key={s.title}><h3>{s.title}</h3><p>{s.copy}</p></article>)}</div>
    <InquireLink focus="first-project" className="btn service-cta">Start with a first project <span aria-hidden="true">↗</span></InquireLink>
   </div></section>
@@ -278,13 +272,14 @@ export default function ServicesPage() {
   <div className="container">
    {pillars.map(p => <section className="pillar" id={p.id} key={p.id} aria-labelledby={`${p.id}-heading`}>
     <div className="case-story-row pillar-head">
-     <p className="eyebrow">{p.number} / SERVICE</p>
      <div>
       <h2 id={`${p.id}-heading`}>{p.title}</h2>
       <p className="pillar-lead">{p.lead} <em>{p.leadEm}</em></p>
+     </div>
+     <div>
       <p>{p.intro}</p>
       <ul>{p.items.map(i => <li key={i}>{i}</li>)}</ul>
-      {p.practice && <div className="in-practice"><span>IN PRACTICE</span><p>{p.practice}</p></div>}
+      {p.practice && <div className="in-practice"><span>In practice</span><p>{p.practice}</p></div>}
       <InquireLink focus={p.cta.focus} className="btn service-cta pillar-cta">{p.cta.label} <span aria-hidden="true">↗</span></InquireLink>
      </div>
     </div>
@@ -294,7 +289,7 @@ export default function ServicesPage() {
 
 
   <section className="section" aria-labelledby="work-together-heading"><div className="container about-grid">
-   <div><p className="eyebrow">ENGAGEMENTS</p><h2 id="work-together-heading">How we work <em>together.</em></h2></div>
+   <div><h2 id="work-together-heading">How we work <em>together.</em></h2></div>
    <div>
     <div className="values">{engagements.map(([name, text]) => <div key={name}><strong>{name}</strong><span>{text}</span></div>)}</div>
     <p className="large-dark services-pricing">Pricing depends on scope. Tell us where you are stuck and we will tell you honestly whether we can help.</p>
@@ -302,10 +297,11 @@ export default function ServicesPage() {
   </div></section>
 
   <section className="section faq" aria-labelledby="faq-heading"><div className="container">
-   <div className="section-heading"><div><p className="eyebrow">FAQ</p><h2 id="faq-heading">Common <em>questions.</em></h2></div><p>Straight answers about what we do, who we work with and where to start.</p></div>
+   <div className="section-heading"><div><h2 id="faq-heading">Common <em>questions.</em></h2></div><p>Straight answers about what we do, who we work with and where to start.</p></div>
    <div className="faq-list">{faqs.map(([q, a]) => <div className="faq-item" key={q}><h3>{q}</h3><p>{a}</p></div>)}</div>
   </div></section>
 
-  <section className="contact section" id="contact" aria-labelledby="cta-heading"><div className="container"><div className="contact-heading"><p className="eyebrow light-eyebrow">START A CONVERSATION</p><h2 id="cta-heading">Ready to build your <em>growth system?</em></h2><p>Tell us where you are stuck and we will tell you honestly whether we can help.</p></div><div className="contact-grid"><div className="contact-methods"><p className="eyebrow light-eyebrow">PREFER TO TALK?</p><a className="phone" href="tel:+12132937098">(213) 293-7098 <span>↗</span></a><p>Call us to discuss your project.</p><p className="eyebrow light-eyebrow email-label">OR EMAIL</p><a className="email" href="mailto:info@kmandcompany.com">info@kmandcompany.com ↗</a></div><ContactForm source="services" /></div></div></section>
+  <section className="contact section" id="contact" aria-labelledby="cta-heading"><div className="container"><div className="contact-heading"><h2 id="cta-heading">Ready to build your <em>growth system?</em></h2><p>Tell us where you are stuck and we will tell you honestly whether we can help.</p></div><div className="contact-grid"><div className="contact-methods"><a className="phone" href="tel:+12132937098">(213) 293-7098</a><a className="email" href="mailto:info@kmandcompany.com">info@kmandcompany.com</a></div><ContactForm source="services" /></div></div></section>
+  <SiteFooter />
  </main>;
 }
