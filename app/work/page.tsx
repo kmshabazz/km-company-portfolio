@@ -25,6 +25,7 @@ const studies = [
 
 /** Studies that live on Kalifa's personal portfolio. */
 const portfolio = [
+ { href: "https://kalifashabazz.com/work/liquidpower-measurement-system/", name: "LiquidPower", copy: "GA4 and Looker Studio reporting, documentation and QA across two web properties." },
  { href: "https://kalifashabazz.com/work/orimi-growth-infrastructure/", name: "ORIMI", copy: "Google Shopping and growth setup for a fine jewelry brand. All 171 product variants approved." },
  { href: "https://kalifashabazz.com/work/conversion-tracking-repair/", name: "Conversion tracking repair", copy: "Fixed double counting across analytics, CRM and ad platforms." },
  { href: "https://kalifashabazz.com/work/ai-enabled-analytics-operations/", name: "AI-enabled analytics", copy: "Reusable AI workflows for querying and checking data." },
