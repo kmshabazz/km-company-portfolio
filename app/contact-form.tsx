@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { fbEvent } from "./meta-pixel";
 
 export const focusOptions = [
  { slug: "ecosystem", label: "The full growth ecosystem" },
@@ -20,10 +21,17 @@ const EVENT = "km-inquire";
 
 type DataLayerWindow = Window & { dataLayer?: Record<string, unknown>[] };
 
-/** Push an event to the GTM dataLayer. */
+/** Push an event to the GTM dataLayer, and mirror lead events to the Meta Pixel. */
 export function track(event: string, params: Record<string, unknown> = {}) {
  const w = window as DataLayerWindow;
  w.dataLayer = w.dataLayer || [];
+ if (event === "generate_lead") {
+  // Same id goes to GTM so a future server-side (CAPI) Lead can be deduplicated against this one.
+  const eventId = `lead_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  params = { ...params, event_id: eventId };
+  fbEvent("Lead", { content_name: String(params.form_source ?? ""), content_category: String(params.service_focus ?? "") }, eventId);
+ }
+ if (event === "lead_popup_view") fbEvent("LeadPopupView", { trigger: params.popup_trigger }, undefined, true);
  w.dataLayer.push({ event, ...params });
 }
 
